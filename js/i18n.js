@@ -2,7 +2,7 @@
  * SworfishGuard — Translations (Español / English)
  * Keys ending in ".b" are plain-language explanations (Basic mode);
  * keys ending in ".x" are technical explanations (Expert mode).
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';
@@ -444,10 +444,10 @@
       'an.personal': 'Opcional: agrega tus datos para ver si los usaste',
       'an.personalHint': 'Quien te conoce (o ve tus redes) prueba primero tu nombre, tu cumpleaños, tu mascota o tu equipo. Estos datos tampoco salen de la página y se borran solos.',
       'an.p.name': 'Tu nombre',
-      'an.p.namePh': 'Ej. Asaf Rojas',
+      'an.p.namePh': 'Ej. Ana López',
       'an.p.birth': 'Fecha de nacimiento',
       'an.p.other': 'Otras palabras tuyas (mascota, equipo, ciudad…)',
-      'an.p.otherPh': 'Ej. Firulais, Olimpia, San Marcos',
+      'an.p.otherPh': 'Ej. Firulais, Olimpia, Copán',
       'an.summary': 'Un programa de ataque necesitaría unos {guesses} intentos para adivinarla.',
       'an.howTitle': 'Cómo la adivinaría un atacante',
       'an.howHint': 'Así la dividiría un programa para descifrar contraseñas. Cada parte necesita cierto número de intentos y se multiplican entre sí: entre más pequeñas, más rápido cae.',
@@ -952,7 +952,7 @@
       'ft.project': 'Proyecto',
       'ft.security': 'Política de seguridad',
       'ft.license': 'Licencia MIT',
-      'ft.by': 'Hecho por Asaf Rojas en Honduras, para Sworfish Tech.',
+      'ft.by': 'Proyecto de código abierto con fines educativos.',
       'ft.note': 'Proyecto educativo. Los datos de filtraciones provienen de Have I Been Pwned.'
     },
 
@@ -1387,10 +1387,10 @@
       'an.personal': 'Optional: add your details to see if you used them',
       'an.personalHint': 'People who know you (or see your social media) try your name, birthday, pet or team first. These details don\'t leave the page either and are cleared automatically.',
       'an.p.name': 'Your name',
-      'an.p.namePh': 'e.g. Asaf Rojas',
+      'an.p.namePh': 'e.g. Ana López',
       'an.p.birth': 'Date of birth',
       'an.p.other': 'Other words of yours (pet, team, city…)',
-      'an.p.otherPh': 'e.g. Buddy, Olimpia, San Marcos',
+      'an.p.otherPh': 'e.g. Buddy, Olimpia, Copán',
       'an.summary': 'A cracking program would need about {guesses} guesses to find it.',
       'an.howTitle': 'How an attacker would guess it',
       'an.howHint': 'This is how a password-cracking program would split it. Each part takes a number of guesses and they multiply: the smaller they are, the faster it falls.',
@@ -1891,7 +1891,7 @@
       'ft.project': 'Project',
       'ft.security': 'Security policy',
       'ft.license': 'MIT License',
-      'ft.by': 'Made by Asaf Rojas in Honduras, for Sworfish Tech.',
+      'ft.by': 'Open-source project made for learning.',
       'ft.note': 'Educational project. Breach data comes from Have I Been Pwned.'
     }
   };

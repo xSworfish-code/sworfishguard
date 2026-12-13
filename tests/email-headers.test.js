@@ -4,7 +4,7 @@ const { analyzeHeaders, parseAddress, decodeWords, parseHeaders } = require('../
 
 const ids = (r) => r.findings.map((f) => f.id);
 
-const legit = `Delivered-To: asaf@gmail.com
+const legit = `Delivered-To: ana.lopez@gmail.com
 Received: by 2002:a05:7300:1234 with SMTP id abc; Mon, 10 Nov 2026 08:30:01 -0800 (PST)
 Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
         by mx.google.com with SMTPS id x; Mon, 10 Nov 2026 08:30:00 -0800 (PST)
@@ -14,7 +14,7 @@ Authentication-Results: mx.google.com;
        dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=accounts.google.com
 Return-Path: <3abc@accounts.google.com>
 From: Google <no-reply@accounts.google.com>
-To: asaf@gmail.com
+To: ana.lopez@gmail.com
 Subject: =?UTF-8?Q?Alerta_de_seguridad?=
 Message-ID: <abc123@google.com>
 Date: Mon, 10 Nov 2026 16:30:00 +0000

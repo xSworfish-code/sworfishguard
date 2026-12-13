@@ -9,7 +9,7 @@ test('official domains (Honduran banks and global brands) are low risk and recog
   for (const url of ['https://www.bancatlan.hn', 'https://app.bancatlan.hn/login', 'https://www.ficohsa.hn',
                      'https://www.baccredomatic.com/es-hn', 'https://www.banpais.hn', 'https://www.bancocci.hn',
                      'https://www.davivienda.com.hn', 'https://tigo.com.hn', 'https://www.google.com',
-                     'https://accounts.google.com/signin', 'https://steamcommunity.com/id/asaf']) {
+                     'https://accounts.google.com/signin', 'https://steamcommunity.com/id/player123']) {
     const r = analyzeUrl(url);
     assert.equal(r.valid, true, url);
     assert.equal(r.level, 'low', url + ' -> ' + ids(r).join(','));

@@ -1,6 +1,6 @@
 /*!
  * SworfishGuard — Glossary: every term in two levels (basic and expert), in Spanish and English.
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

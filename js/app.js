@@ -9,7 +9,7 @@
  *    the page is hidden from history (pagehide), so they are not restored
  *    by the back/forward cache.
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function () {
   'use strict';

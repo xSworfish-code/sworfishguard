@@ -12,7 +12,7 @@
  *   password -> one short word without spaces that is not a link
  *   message  -> anything else with words (SMS, WhatsApp, email body)
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

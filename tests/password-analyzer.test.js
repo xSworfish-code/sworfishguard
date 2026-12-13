@@ -45,8 +45,8 @@ test('Honduran words, names and surnames are in the dictionaries', () => {
 });
 
 test('personal data typed by the user is detected', () => {
-  const plain = analyzePassword('Asaf12032008');
-  const personal = analyzePassword('Asaf12032008', ['Asaf Rojas', '2008-03-12']);
+  const plain = analyzePassword('Carlos14071999');
+  const personal = analyzePassword('Carlos14071999', ['Carlos Mejía', '1999-07-14']);
   assert.ok(types(personal).includes('personal'));
   assert.ok(personal.warnings.includes('personal'));
   assert.ok(personal.guesses < plain.guesses);

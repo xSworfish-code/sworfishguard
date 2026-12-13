@@ -45,7 +45,7 @@
  * and its official domains. Keywords shorter than 6 characters only match a
  * whole word inside the domain (so "tigo" does not match "contigo").
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

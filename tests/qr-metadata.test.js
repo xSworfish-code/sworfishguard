@@ -16,9 +16,9 @@ test('QR: dangerous schemes are flagged, never treated as links', () => {
 });
 
 test('QR: Wi-Fi networks with escapes', () => {
-  const w = classifyPayload('WIFI:T:WPA;S:Casa\\;Rojas;P:clave\\:123;H:true;;');
+  const w = classifyPayload('WIFI:T:WPA;S:Casa\\;Lopez;P:clave\\:123;H:true;;');
   assert.equal(w.type, 'wifi');
-  assert.equal(w.ssid, 'Casa;Rojas');
+  assert.equal(w.ssid, 'Casa;Lopez');
   assert.equal(w.security, 'WPA');
   assert.equal(w.hidden, true);
   assert.equal(w.passwordLength, 9);
@@ -31,10 +31,10 @@ test('QR: SMS, phone, email, 2FA, crypto and contact cards', () => {
   assert.deepEqual(classifyPayload('sms:+504123?body=Paga%20aqui'), { type: 'sms', number: '+504123', body: 'Paga aqui' });
   assert.deepEqual(classifyPayload('tel:+50422223333'), { type: 'phone', number: '+50422223333' });
   assert.equal(classifyPayload('mailto:a@b.com?subject=Hola&body=Prueba').subject, 'Hola');
-  const otp = classifyPayload('otpauth://totp/GitHub:asaf?secret=JBSWY3DPEHPK3PXP&issuer=GitHub');
+  const otp = classifyPayload('otpauth://totp/GitHub:ana?secret=JBSWY3DPEHPK3PXP&issuer=GitHub');
   assert.equal(otp.type, 'otp');
   assert.equal(otp.issuer, 'GitHub');
-  assert.equal(otp.account, 'asaf');
+  assert.equal(otp.account, 'ana');
   const btc = classifyPayload('bitcoin:bc1qxyz?amount=0.5');
   assert.deepEqual([btc.type, btc.coin, btc.address, btc.amount], ['crypto', 'bitcoin', 'bc1qxyz', '0.5']);
   const card = classifyPayload('BEGIN:VCARD\nVERSION:3.0\nFN:Ana Pérez\nTEL;TYPE=CELL:+504 9999-0000\nURL:https://ana.example\nEND:VCARD');
@@ -54,7 +54,7 @@ test('QR: plain text and the query parser ignores __proto__', () => {
 
 // ------------------------------------------------------------ metadata
 // Builds a JPEG with an EXIF block: Make, Model, Orientation=6, DateTimeOriginal
-// and GPS 14°46'12" N, 88°46'48" W (San Marcos de Ocotepeque area) altitude 1000 m.
+// and GPS 14°06'00" N, 87°12'36" W (central Tegucigalpa, a public place) altitude 1000 m.
 function tiffBE() {
   const b = [];
   const u16 = (v) => b.push(v >> 8 & 255, v & 255);
@@ -88,7 +88,7 @@ function tiffBE() {
   u16(5); u16(1); u32(1); b.push(0, 0, 0, 0);
   u16(6); u16(5); u32(1); u32(altAt);
   u32(0);
-  for (const [n, d] of [[14, 1], [46, 1], [12, 1], [88, 1], [46, 1], [48, 1], [1000, 1]]) { u32(n); u32(d); }
+  for (const [n, d] of [[14, 1], [6, 1], [0, 1], [87, 1], [12, 1], [36, 1], [1000, 1]]) { u32(n); u32(d); }
   return b;
 }
 function jpegWithExif() {
@@ -110,7 +110,7 @@ function jpegWithExif() {
 test('metadata: reads GPS, phone model and date from a JPEG', () => {
   const info = meta.inspect(jpegWithExif());
   assert.equal(info.format, 'jpeg');
-  assert.deepEqual(info.gps, { lat: 14.77, lon: -88.78, altitude: 1000 });
+  assert.deepEqual(info.gps, { lat: 14.1, lon: -87.21, altitude: 1000 });
   const f = Object.fromEntries(info.fields.map((x) => [x.id, x.value]));
   assert.equal(f.device, 'Apple iPhone 15');
   assert.equal(f.taken, '2026:11:10 08:30:00');
@@ -140,14 +140,14 @@ test('metadata: the clean copy keeps the image and rotation but nothing else', (
 test('metadata: PNG text chunks are found and removed', () => {
   const crcless = (type, data) => { const l = data.length; return [l >>> 24, l >> 16 & 255, l >> 8 & 255, l & 255, ...Buffer.from(type), ...data, 0, 0, 0, 0]; };
   const png = Uint8Array.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
-    ...crcless('IHDR', new Array(13).fill(0)), ...crcless('tEXt', [...Buffer.from('Author\0Asaf')]),
+    ...crcless('IHDR', new Array(13).fill(0)), ...crcless('tEXt', [...Buffer.from('Author\0Ana')]),
     ...crcless('IDAT', [1, 2, 3]), ...crcless('IEND', [])]);
   const info = meta.inspect(png);
-  assert.equal(info.fields[0].value, 'Author: Asaf');
+  assert.equal(info.fields[0].value, 'Author: Ana');
   assert.equal(info.risk, 'medium');
   const out = meta.clean(png).bytes;
   assert.equal(meta.inspect(out).risk, 'none');
-  assert.ok(!Buffer.from(out).includes(Buffer.from('Asaf')));
+  assert.ok(!Buffer.from(out).includes(Buffer.from('Ana')));
   assert.ok(Buffer.from(out).includes(Buffer.from('IDAT')));
 });
 

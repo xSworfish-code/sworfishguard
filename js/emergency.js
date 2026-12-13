@@ -10,7 +10,7 @@
  * Honduras contacts were checked in December 2026 (see SOURCES). Checklist
  * progress is kept in memory only: this is sensitive, nothing is saved.
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

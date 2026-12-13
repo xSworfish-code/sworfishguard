@@ -6,7 +6,7 @@
  * publishes its SHA-256, matching fingerprints prove the file was not
  * modified or corrupted. The file is read locally; it is never uploaded.
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

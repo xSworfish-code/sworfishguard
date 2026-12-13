@@ -16,7 +16,7 @@
  *   - Response size is capped.
  *
  * API docs: https://haveibeenpwned.com/API/v3#PwnedPasswords
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

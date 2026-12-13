@@ -9,7 +9,7 @@
     "start": "npx --yes serve ."
   },
   "keywords": ["cybersecurity", "password", "phishing", "haveibeenpwned", "k-anonymity", "security-tools"],
-  "author": "Asaf Rojas (Sworfish Tech)",
+  "author": "xSworfish-code",
   "license": "MIT",
   "engines": {
     "node": ">=22"

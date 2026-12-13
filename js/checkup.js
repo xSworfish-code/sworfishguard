@@ -6,7 +6,7 @@
  * scams, data loss). The result is a 0–100 score and an action plan ordered
  * by impact. Answers can be remembered on this device only (localStorage).
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

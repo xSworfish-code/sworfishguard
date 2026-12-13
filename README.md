@@ -22,7 +22,7 @@
 
 In Honduras almost everyone I know has received a fake message: "your BAC account was blocked", "mom, this is my new number", "your package is held at customs, pay L 35". Most people don't have a way to check them, and when someone falls for one they don't know what to do next.
 
-I'm a high school student from Honduras and I want to study computer science and specialize in cybersecurity. I built SworfishGuard to have one place where anyone (my family, my classmates, me) can paste something weird and get a clear answer, in Spanish, without sending their data to anyone.
+I'm a student and I want to study computer science and specialize in cybersecurity. I built SworfishGuard to have one place where anyone (my family, my classmates, me) can paste something weird and get a clear answer, in Spanish, without sending their data to anyone.
 
 **Who it's for:** regular people who use WhatsApp, Facebook and online banking, and students who want to learn how these attacks work. Basic mode explains everything in simple words; Expert mode shows the math and the raw data.
 
@@ -273,7 +273,7 @@ I used AI (Claude) as support while building this. It helped me write and review
 
 ## Credits and license
 
-Made by Asaf Rojas (Sworfish Tech), Honduras. MIT License, see [LICENSE](LICENSE). Changes for each version are in [CHANGELOG.md](CHANGELOG.md).
+Made by [xSworfish-code](https://github.com/xSworfish-code). MIT License, see [LICENSE](LICENSE). Changes for each version are in [CHANGELOG.md](CHANGELOG.md).
 
 Breach data from [Have I Been Pwned](https://haveibeenpwned.com) by Troy Hunt. The password analyzer follows the method of zxcvbn (Daniel Lowe Wheeler, USENIX Security 2016), written from scratch. Dictionaries and word lists come from open data; see [THIRD_PARTY.md](THIRD_PARTY.md). QR decoding with [jsQR](https://github.com/cozmo/jsQR) by Cosmo Wolfe (Apache License 2.0). Fonts: Inter and Source Serif 4 (SIL Open Font License).
 
@@ -289,7 +289,7 @@ Breach data from [Have I Been Pwned](https://haveibeenpwned.com) by Troy Hunt. T
 
 En Honduras casi todos conocemos a alguien que recibió un mensaje falso: "su cuenta de BAC fue bloqueada", "mami, este es mi número nuevo", "su paquete está retenido, pague L 35". Mucha gente no tiene cómo revisarlos, y cuando alguien cae, no sabe qué hacer después.
 
-Soy estudiante de colegio en Honduras y quiero estudiar computación con especialidad en ciberseguridad. Hice SworfishGuard para tener un solo lugar donde cualquier persona (mi familia, mis compañeros, yo) pueda pegar algo raro y recibir una respuesta clara, en español, sin entregar sus datos a nadie.
+Soy estudiante y quiero estudiar computación con especialidad en ciberseguridad. Hice SworfishGuard para tener un solo lugar donde cualquier persona (mi familia, mis compañeros, yo) pueda pegar algo raro y recibir una respuesta clara, en español, sin entregar sus datos a nadie.
 
 ### Cómo usarlo
 

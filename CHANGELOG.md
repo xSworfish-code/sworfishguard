@@ -18,6 +18,7 @@ Project
 - README rewritten: what it is and who it's for, demo GIF, screenshots, how to use it, sources for the Honduras information, how to get help.
 - CONTRIBUTING.md and issue forms for scams it didn't catch and bugs.
 - Social preview image in `docs/`.
+- Personal details removed from the code, the footer and the test data; the project is credited to the GitHub account.
 - 122 tests (was 106), including a check that every outside link in the help tools is HTTPS and goes to an official site.
 
 ## 1.1.0 (November 2026)

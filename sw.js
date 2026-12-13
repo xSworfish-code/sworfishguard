@@ -7,7 +7,7 @@
  * are never touched or stored.
  *
  * Bump VERSION whenever a file changes.
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 'use strict';
 

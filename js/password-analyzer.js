@@ -21,7 +21,7 @@
  *   Low-Budget Password Strength Estimation"), rewritten here from scratch
  *   with Spanish and Honduran data.
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

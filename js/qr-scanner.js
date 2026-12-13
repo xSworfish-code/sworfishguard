@@ -10,7 +10,7 @@
  * growing scam, because you cannot see where a QR goes by looking at it.
  * Nothing is opened automatically: the content is only shown and analyzed.
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

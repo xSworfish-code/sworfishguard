@@ -13,7 +13,7 @@
  * PINs skip the ones people choose most (1234, 0000, years, dates, 1212...),
  * because those are the first an attacker tries.
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

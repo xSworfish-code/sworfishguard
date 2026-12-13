@@ -12,7 +12,7 @@
  * Progress can be remembered on this device (localStorage) only if the person
  * ticks "remember". Only known ids are ever stored or loaded.
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';

@@ -13,7 +13,7 @@
  * Paste the full headers ("Show original" in Gmail, "View message source"
  * in Outlook). Everything runs in the browser.
  *
- * Author: Asaf Rojas (Sworfish Tech) — MIT License
+ * SworfishGuard — github.com/xSworfish-code/sworfishguard — MIT License
  */
 (function (root) {
   'use strict';
