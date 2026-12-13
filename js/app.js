@@ -18,7 +18,7 @@
   var i18n = SG.i18n;
   var t = i18n.t;
   var $ = function (id) { return document.getElementById(id); };
-  var PAGES = ['analyzer', 'breach', 'generator', 'phishing', 'scam', 'qr', 'email', 'meta', 'hash', 'quiz', 'checkup', 'glossary'];
+  var PAGES = ['urgent', 'accounts', 'analyzer', 'breach', 'generator', 'phishing', 'scam', 'qr', 'email', 'meta', 'hash', 'quiz', 'checkup', 'glossary'];
   var AUTO_CLEAR_MS = 5 * 60 * 1000;
 
   var state = {
@@ -31,7 +31,9 @@
     qr: null, qrError: null, qrBusy: false, qrSource: '',
     email: null, emailError: null,
     meta: null, metaError: null, metaBusy: false,
-    quiz: null
+    quiz: null,
+    urgent: null, urgentDone: {},
+    accounts: {}, acRemember: false, acOpen: {}
   };
 
   // ------------------------------------------------------------ helpers
@@ -124,6 +126,7 @@
     renderAnalysis(); renderBreach(); renderGenerated(); renderPhishing();
     renderScam(); renderHash(); renderCheckup(); renderGlossary();
     renderQr(); renderEmail(); renderMeta(); renderQuiz();
+    renderUrgent(); renderAccounts();
     updateNavToggle();
   }
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
@@ -156,6 +159,7 @@
     });
     document.querySelectorAll('.page').forEach(function (p) { p.hidden = p.dataset.pageId !== id; });
     if (id !== 'qr') stopCamera();
+    if (!(opts && opts.keepBanner)) hideBanner();
     setNavOpen(false);
     updateNavToggle();
     if (!(opts && opts.keepHash)) { try { history.replaceState(null, '', '#' + id); } catch (e) { /* ignore */ } }
@@ -525,8 +529,15 @@
     }
   }
 
+  /** "low" on a site we don't know is shown as "I don't know this site", not as safe. */
+  function verdictLevel(r) {
+    if (r.official) return 'official';
+    if (r.level === 'low' && r.known === false) return 'unknown';
+    return r.level;
+  }
+
   function renderVerdict(prefix, keyPrefix, r) {
-    var level = r.official ? 'official' : r.level;
+    var level = verdictLevel(r);
     $(prefix + '-verdict').dataset.level = level;
     $(prefix + '-level').textContent = t(keyPrefix + '.level.' + level);
     var brand = r.findings && r.findings.filter(function (f) { return f.id === 'officialDomain'; })[0];
@@ -535,6 +546,7 @@
   }
 
   function renderPhishing() {
+    $('ph-coverage').textContent = t('ph.coverage', { n: SG.data.BRANDS.length });
     var r = state.phishing;
     $('ph-result').hidden = !r;
     if (!r) return;
@@ -552,7 +564,7 @@
     $('ph-real-domain').textContent = r.registeredDomain;
     renderFindings($('ph-findings'), r.findings, 'f.', 'ph.noFindings');
     renderAnatomy($('ph-anatomy'), r);
-    var lvl = r.official ? 'official' : r.level;
+    var lvl = verdictLevel(r);
     var brandF = r.findings.filter(function (f) { return f.id === 'officialDomain'; })[0];
     $('ph-advice').textContent = t('ph.advice.' + lvl, { brand: brandF ? brandF.detail : '' });
     $('ph-advice').dataset.level = lvl;
@@ -1252,6 +1264,243 @@
     renderCheckup();
   });
 
+  // ------------------------------------------------- check-anything box
+  // The hero box guesses what was pasted and sends it to the right tool.
+  var TRIAGE_PAGE = { url: 'phishing', address: 'phishing', message: 'scam', email: 'email', password: 'analyzer' };
+  var triageRaw = '';
+
+  function hideTriageResult() { $('tr-result').hidden = true; $('tr-as-pin').hidden = true; }
+  function showTriageResult(title, body, pin) {
+    $('tr-result-title').textContent = title;
+    $('tr-result-body').textContent = body || '';
+    $('tr-result-body').hidden = !body;
+    $('tr-as-pin').hidden = !pin;
+    $('tr-result').hidden = false;
+  }
+  function hideBanner() { $('tr-banner').hidden = true; }
+
+  /** Puts the text in the chosen tool, runs it and opens that tool. */
+  function routeTo(type, value) {
+    hideTriageResult();
+    if (type === 'url' || type === 'address') {
+      $('ph-input').value = value.slice(0, 2048);
+      $('ph-form').requestSubmit();
+    } else if (type === 'message') {
+      $('sc-input').value = value;
+      $('sc-form').requestSubmit();
+    } else if (type === 'email') {
+      $('em-input').value = value;
+      $('em-form').requestSubmit();
+    } else if (type === 'password') {
+      // Never leave a password sitting in a normal text box.
+      $('tr-input').value = '';
+      anInput.type = 'password';
+      anInput.value = Array.from(value).slice(0, 256).join('');
+      anInput.dispatchEvent(new Event('input'));
+    }
+    showPage(TRIAGE_PAGE[type], { scroll: true, keepBanner: true });
+    $('tr-banner').dataset.type = type;
+    $('tr-banner-text').textContent = t('tr.what.' + type);
+    document.querySelectorAll('[data-recheck]').forEach(function (b) {
+      b.hidden = b.dataset.recheck === type || (type === 'address' && b.dataset.recheck === 'url');
+    });
+    $('tr-banner').hidden = false;
+  }
+
+  $('tr-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = SG.triage.classify($('tr-input').value);
+    triageRaw = $('tr-input').value.replace(/^\s+|\s+$/g, '');
+    if (c.type === 'empty') { showTriageResult(t('tr.empty')); $('tr-input').focus(); return; }
+    if (c.type === 'phone') { showTriageResult(t('tr.phone.title'), t('tr.phone.body'), true); return; }
+    routeTo(c.type, c.value);
+  });
+  $('tr-input').addEventListener('keydown', function (e) {
+    // Enter checks, Shift+Enter makes a new line (like a chat app).
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('tr-form').requestSubmit(); }
+  });
+  $('tr-as-pin').addEventListener('click', function () { routeTo('password', triageRaw); });
+  document.querySelectorAll('[data-recheck]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var raw = triageRaw;
+      if (b.dataset.recheck === 'password') raw = raw.split(/\s+/)[0] || raw;
+      if (b.dataset.recheck === 'url') raw = SG.phishing.extractUrls(raw)[0] || raw;
+      routeTo(b.dataset.recheck, raw);
+    });
+  });
+  $('tr-banner-close').addEventListener('click', hideBanner);
+
+  // ------------------------------------------------------- urgent help
+  function linkEl(href, text, cls) {
+    var a = el('a', cls || '', text);
+    a.setAttribute('href', href);
+    if (/^https:/.test(href)) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer'); }
+    return a;
+  }
+
+  function renderUrgent() {
+    var E = SG.emergency;
+    var grid = $('ur-scenarios');
+    clear(grid);
+    E.SCENARIOS.forEach(function (s) {
+      var b = el('button', 'scenario');
+      b.type = 'button';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', String(state.urgent === s.id));
+      b.appendChild(el('span', 'emoji', s.emoji)).setAttribute('aria-hidden', 'true');
+      b.appendChild(el('span', '', t('ur.sc.' + s.id)));
+      b.addEventListener('click', function () {
+        if (state.urgent !== s.id) { state.urgent = s.id; state.urgentDone = {}; }
+        renderUrgent();
+        $('ur-detail').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+      grid.appendChild(b);
+    });
+
+    var s = E.find(state.urgent);
+    $('ur-detail').hidden = !s;
+    if (s) {
+      var list = $('ur-steps');
+      clear(list);
+      s.steps.forEach(function (step) {
+        var li = el('li');
+        li.dataset.step = step;
+        var label = el('label', 'step');
+        var box = el('input');
+        box.type = 'checkbox';
+        box.id = 'ur-step-' + step;
+        box.checked = !!state.urgentDone[step];
+        box.addEventListener('change', function () {
+          if (box.checked) state.urgentDone[step] = true; else delete state.urgentDone[step];
+          urgentProgress();
+        });
+        label.appendChild(box);
+        var text = el('span', 'step-text');
+        var head = el('strong', '', t('ur.s.' + step));
+        head.appendChild(el('span', 'tag red step-now', t('ur.now')));
+        text.appendChild(head);
+        text.appendChild(el('span', 'step-detail', t('ur.s.' + step + '.d')));
+        label.appendChild(text);
+        li.appendChild(label);
+        list.appendChild(li);
+      });
+      var links = $('ur-links');
+      clear(links);
+      s.links.forEach(function (id) { links.appendChild(el('li')).appendChild(linkEl(E.LINKS[id], t('ur.l.' + id))); });
+      $('ur-links-box').hidden = !s.links.length;
+      urgentProgress();
+    }
+
+    var contacts = $('ur-contacts');
+    clear(contacts);
+    E.CONTACTS.forEach(function (c) {
+      var card = el('article', 'contact');
+      card.appendChild(el('strong', '', t('ur.c.' + c.id)));
+      card.appendChild(el('p', '', t('ur.c.' + c.id + '.d')));
+      var actions = el('div', 'contact-actions');
+      if (c.phone) {
+        var tel = linkEl('tel:' + c.phone.replace(/[^\d+]/g, ''), t('ur.call', { n: c.phone }), 'btn btn-secondary btn-sm');
+        actions.appendChild(tel);
+      }
+      if (c.link) actions.appendChild(linkEl(E.LINKS[c.link], t('ur.open') + ' ↗', 'btn-ghost btn-sm'));
+      if (actions.firstChild) card.appendChild(actions);
+      contacts.appendChild(card);
+    });
+
+    var sources = $('ur-sources');
+    clear(sources);
+    E.SOURCES.forEach(function (src) { sources.appendChild(el('li')).appendChild(linkEl(src.url, t('ur.src.' + src.id))); });
+  }
+
+  function urgentProgress() {
+    var p = SG.emergency.progress(state.urgent, state.urgentDone);
+    $('ur-progress').textContent = t('ur.progress', { d: p.done, t: p.total });
+    $('ur-bar').style.width = p.total ? Math.round(p.done / p.total * 100) + '%' : '0';
+    $('ur-steps').querySelectorAll('li').forEach(function (li) {
+      li.classList.toggle('done', !!state.urgentDone[li.dataset.step]);
+      li.classList.toggle('next', li.dataset.step === p.next);
+    });
+    $('ur-done').hidden = !(p.total && p.done === p.total);
+  }
+
+  // ---------------------------------------------------- protect accounts
+  function renderAccounts() {
+    var A = SG.accounts;
+    var list = $('ac-list');
+    clear(list);
+    A.APPS.forEach(function (app) {
+      var card = el('details', 'app-card');
+      card.dataset.app = app.id;
+      if (state.acOpen[app.id]) card.open = true;
+      card.addEventListener('toggle', function () { state.acOpen[app.id] = card.open; });
+      var sum = el('summary');
+      sum.appendChild(el('span', 'emoji', app.emoji)).setAttribute('aria-hidden', 'true');
+      sum.appendChild(el('strong', 'app-name', t('ac.app.' + app.id)));
+      sum.appendChild(el('span', 'tag app-count'));
+      card.appendChild(sum);
+
+      var tasks = el('ul', 'app-tasks');
+      A.TASKS.forEach(function (task) {
+        var k = A.key(app.id, task);
+        var li = el('li');
+        var label = el('label', 'step');
+        var box = el('input');
+        box.type = 'checkbox';
+        box.checked = !!state.accounts[k];
+        box.addEventListener('change', function () {
+          if (box.checked) state.accounts[k] = true; else delete state.accounts[k];
+          if (state.acRemember) A.save(state.accounts);
+          accountsSummary();
+        });
+        label.appendChild(box);
+        var text = el('span', 'step-text');
+        text.appendChild(el('strong', '', t('ac.t.' + task)));
+        text.appendChild(el('span', 'step-detail', t('ac.' + app.id + '.' + task)));
+        label.appendChild(text);
+        li.appendChild(label);
+        tasks.appendChild(li);
+      });
+      card.appendChild(tasks);
+
+      var links = el('div', 'contact-actions');
+      if (app.go) links.appendChild(linkEl(app.go, t('ac.go') + ' ↗', 'btn btn-secondary btn-sm'));
+      links.appendChild(linkEl(app.help, t('ac.help') + ' ↗', 'btn-ghost btn-sm'));
+      card.appendChild(links);
+      list.appendChild(card);
+    });
+    $('ac-remember').checked = state.acRemember;
+    accountsSummary();
+  }
+
+  function accountsSummary() {
+    var s = SG.accounts.score(state.accounts);
+    $('ac-summary').dataset.level = s.level;
+    $('ac-score').textContent = s.done ? String(s.score) : '—';
+    $('ac-level').textContent = t('ac.level.' + s.level);
+    $('ac-bar').style.width = s.done ? s.score + '%' : '0';
+    $('ac-progress').textContent = t('ac.progress', { d: s.done, t: s.total });
+    $('ac-next').textContent = s.next
+      ? t('ac.nextText', { app: t('ac.app.' + s.next.app), task: t('ac.t.' + s.next.task) })
+      : t('ac.allDone');
+    $('ac-list').querySelectorAll('.app-card').forEach(function (card) {
+      var n = s.perApp[card.dataset.app];
+      var tag = card.querySelector('.app-count');
+      tag.textContent = t('ac.done', { n: n });
+      tag.className = 'tag app-count ' + (n === 3 ? 'green' : n ? 'yellow' : 'low');
+      card.classList.toggle('is-next', !!s.next && s.next.app === card.dataset.app);
+    });
+  }
+  $('ac-remember').addEventListener('change', function () {
+    state.acRemember = this.checked;
+    if (state.acRemember) SG.accounts.save(state.accounts); else SG.accounts.clear();
+  });
+  $('ac-reset').addEventListener('click', function () {
+    state.accounts = {};
+    SG.accounts.clear();
+    if (state.acRemember) SG.accounts.save(state.accounts);
+    renderAccounts();
+  });
+
   // ----------------------------------------------------------- glossary
   function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   $('gl-search').addEventListener('input', function () { state.glQuery = this.value; renderGlossary(); });
@@ -1288,6 +1537,9 @@
       input.value = '';
     });
     example = null;
+    triageRaw = '';
+    hideBanner();
+    hideTriageResult();
     document.querySelectorAll('[data-toggle-visibility]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     state.analysis = null;
     state.breach = null;
@@ -1316,6 +1568,8 @@
 
   state.checkup = SG.checkup.load();
   state.remember = Object.keys(state.checkup).length > 0;
+  state.accounts = SG.accounts.load();
+  state.acRemember = Object.keys(state.accounts).length > 0;
   i18n.setLang(i18n.detect());
   setMode(read('sg-mode') === 'expert' ? 'expert' : 'basic');
   setGenType('passphrase');

@@ -11,7 +11,7 @@
  */
 'use strict';
 
-var VERSION = 'sworfishguard-v1.1.0';
+var VERSION = 'sworfishguard-v1.2.0';
 var FILES = [
   './',
   'index.html',
@@ -37,6 +37,9 @@ var FILES = [
   'js/file-hash.js',
   'js/checkup.js',
   'js/glossary.js',
+  'js/triage.js',
+  'js/emergency.js',
+  'js/accounts.js',
   'js/app.js',
   'icons/icon.svg',
   'icons/icon-192.png',

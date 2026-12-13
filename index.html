@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SworfishGuard — revisa antes de confiar</title>
-  <meta name="description" content="SworfishGuard: password analyzer, breach checker, passphrase generator, phishing link and scam message detector, file fingerprints. 100% client-side and open source.">
+  <meta name="description" content="SworfishGuard: free cybersecurity kit. Check scam messages, fake links, QR codes, emails and passwords, and get step-by-step help if you already fell for a scam. 100% in your browser and open source.">
   <meta name="author" content="Asaf Rojas — Sworfish Tech">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -63,16 +63,34 @@
       <span class="pill" data-i18n="hero.pill"></span>
       <h1 data-i18n="hero.title"></h1>
       <p class="hero-body" data-i18n="hero.body"></p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary btn-lg" href="#analyzer" data-goto="analyzer" data-i18n="hero.cta1"></a>
-        <a class="btn btn-secondary btn-lg" href="#scam" data-goto="scam" data-i18n="hero.cta2"></a>
-      </div>
+      <form class="triage" id="tr-form" novalidate>
+        <label class="visually-hidden" for="tr-input" data-i18n="tr.label"></label>
+        <textarea id="tr-input" class="input triage-input" rows="3" maxlength="20000" spellcheck="false" autocomplete="off" data-personal data-i18n-placeholder="tr.placeholder" data-i18n-aria="tr.label"></textarea>
+        <div class="triage-bar">
+          <small class="triage-note" data-i18n="tr.note"></small>
+          <button type="submit" class="btn btn-primary" data-i18n="tr.button"></button>
+        </div>
+        <div class="triage-result" id="tr-result" role="status" hidden>
+          <strong id="tr-result-title"></strong>
+          <p id="tr-result-body"></p>
+          <button type="button" class="chip" id="tr-as-pin" hidden data-i18n="tr.phone.pin"></button>
+        </div>
+      </form>
+      <p class="triage-files">
+        <span data-i18n="tr.files"></span>
+        <a href="#qr" data-goto="qr" data-i18n="page.qr"></a> ·
+        <a href="#meta" data-goto="meta" data-i18n="page.meta"></a> ·
+        <a href="#hash" data-goto="hash" data-i18n="page.hash"></a>
+      </p>
+      <a class="urgent-link" href="#urgent" data-goto="urgent"><span class="emoji" aria-hidden="true">🆘</span><span data-i18n="tr.urgent"></span></a>
     </section>
 
     <!-- ============================ QUICK START ========================= -->
     <section class="quick" aria-labelledby="quick-title">
       <h2 class="quick-title" id="quick-title" data-i18n="quick.title"></h2>
       <div class="quick-grid">
+        <a class="quick-card quick-urgent" href="#urgent" data-goto="urgent"><span class="emoji" aria-hidden="true">🆘</span><strong data-i18n="page.urgent"></strong><span data-i18n="quick.urgent"></span></a>
+        <a class="quick-card" href="#accounts" data-goto="accounts"><span class="emoji" aria-hidden="true">🔐</span><strong data-i18n="page.accounts"></strong><span data-i18n="quick.accounts"></span></a>
         <a class="quick-card" href="#analyzer" data-goto="analyzer"><span class="emoji" aria-hidden="true">🔑</span><strong data-i18n="page.analyzer"></strong><span data-i18n="quick.analyzer"></span></a>
         <a class="quick-card" href="#phishing" data-goto="phishing"><span class="emoji" aria-hidden="true">🔗</span><strong data-i18n="page.phishing"></strong><span data-i18n="quick.phishing"></span></a>
         <a class="quick-card" href="#scam" data-goto="scam"><span class="emoji" aria-hidden="true">💬</span><strong data-i18n="page.scam"></strong><span data-i18n="quick.scam"></span></a>
@@ -102,6 +120,8 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <nav class="page-nav" id="page-nav" aria-label="Tools">
+            <p class="nav-group" data-i18n="group.help"></p>
+            <button type="button" class="nav-item nav-urgent" data-page="urgent" aria-controls="page-urgent"><span class="emoji" aria-hidden="true">🆘</span><span data-i18n="page.urgent"></span></button>
             <p class="nav-group" data-i18n="group.passwords"></p>
             <button type="button" class="nav-item" data-page="analyzer" aria-controls="page-analyzer"><span class="emoji" aria-hidden="true">🔑</span><span data-i18n="page.analyzer"></span></button>
             <button type="button" class="nav-item" data-page="breach" aria-controls="page-breach"><span class="emoji" aria-hidden="true">💧</span><span data-i18n="page.breach"></span></button>
@@ -114,14 +134,66 @@
             <p class="nav-group" data-i18n="group.files"></p>
             <button type="button" class="nav-item" data-page="meta" aria-controls="page-meta"><span class="emoji" aria-hidden="true">📍</span><span data-i18n="page.meta"></span></button>
             <button type="button" class="nav-item" data-page="hash" aria-controls="page-hash"><span class="emoji" aria-hidden="true">🧬</span><span data-i18n="page.hash"></span></button>
+            <p class="nav-group" data-i18n="group.protect"></p>
+            <button type="button" class="nav-item" data-page="accounts" aria-controls="page-accounts"><span class="emoji" aria-hidden="true">🔐</span><span data-i18n="page.accounts"></span></button>
+            <button type="button" class="nav-item" data-page="checkup" aria-controls="page-checkup"><span class="emoji" aria-hidden="true">✅</span><span data-i18n="page.checkup"></span></button>
             <p class="nav-group" data-i18n="group.learn"></p>
             <button type="button" class="nav-item" data-page="quiz" aria-controls="page-quiz"><span class="emoji" aria-hidden="true">🎯</span><span data-i18n="page.quiz"></span></button>
-            <button type="button" class="nav-item" data-page="checkup" aria-controls="page-checkup"><span class="emoji" aria-hidden="true">✅</span><span data-i18n="page.checkup"></span></button>
             <button type="button" class="nav-item" data-page="glossary" aria-controls="page-glossary"><span class="emoji" aria-hidden="true">📖</span><span data-i18n="page.glossary"></span></button>
           </nav>
         </aside>
 
         <div class="pages">
+          <div class="tr-banner" id="tr-banner" role="status" hidden>
+            <p id="tr-banner-text"></p>
+            <div class="tr-banner-other">
+              <span data-i18n="tr.other"></span>
+              <button type="button" class="chip" data-recheck="url" data-i18n="tr.as.url"></button>
+              <button type="button" class="chip" data-recheck="message" data-i18n="tr.as.message"></button>
+              <button type="button" class="chip" data-recheck="password" data-i18n="tr.as.password"></button>
+              <button type="button" class="chip" data-recheck="email" data-i18n="tr.as.email"></button>
+            </div>
+            <button type="button" class="tr-banner-close" id="tr-banner-close" data-i18n-aria="tr.close">×</button>
+          </div>
+
+          <!-- ======================= URGENT HELP ======================= -->
+          <section class="page" id="page-urgent" data-page-id="urgent" aria-labelledby="h-urgent" hidden>
+            <div class="page-icon" aria-hidden="true">🆘</div>
+            <h2 class="page-title" id="h-urgent" data-i18n="ur.title"></h2>
+            <p class="lead" data-i18n="ur.lead"></p>
+
+            <h3 class="block-title" data-i18n="ur.pick"></h3>
+            <div class="scenario-grid" id="ur-scenarios" role="radiogroup" data-i18n-aria="ur.pick"></div>
+
+            <div id="ur-detail" hidden>
+              <div class="ck-summary">
+                <div class="ck-summary-text">
+                  <p id="ur-progress"></p>
+                  <div class="progress"><i id="ur-bar"></i></div>
+                  <small data-i18n="ur.private"></small>
+                </div>
+              </div>
+              <h3 class="block-title" data-i18n="ur.steps"></h3>
+              <ol class="steps" id="ur-steps"></ol>
+              <p class="result good" id="ur-done" hidden data-i18n="ur.done"></p>
+              <div id="ur-links-box">
+                <h3 class="block-title" data-i18n="ur.links"></h3>
+                <ul class="link-list" id="ur-links"></ul>
+              </div>
+            </div>
+
+            <h3 class="block-title" data-i18n="ur.contacts"></h3>
+            <div class="contact-grid" id="ur-contacts"></div>
+            <p class="fine-print" data-i18n="ur.checked"></p>
+
+            <details class="toggle x-only" data-expert>
+              <summary data-i18n="ur.sources"></summary>
+              <p data-i18n="ur.x"></p>
+              <ul class="link-list" id="ur-sources"></ul>
+            </details>
+            <aside class="callout b-only"><span class="emoji" aria-hidden="true">💡</span><div><strong data-i18n="common.simple"></strong><p data-i18n="ur.b"></p></div></aside>
+          </section>
+
           <!-- ======================= ANALYZER ======================= -->
           <section class="page" id="page-analyzer" data-page-id="analyzer" aria-labelledby="h-analyzer">
             <div class="page-icon" aria-hidden="true">🔑</div>
@@ -325,8 +397,11 @@
               <button type="button" class="chip" data-example="ph" data-value="https://ficohsa-seguridad.xyz/ingreso">ficohsa-seguridad.xyz</button>
               <button type="button" class="chip" data-example="ph" data-value="https://steamcommunlty.com/tradeoffer/new">steamcommunlty.com</button>
               <button type="button" class="chip" data-example="ph" data-value="https://xn--80ak6aa92e.com">xn--80ak6aa92e.com</button>
+              <button type="button" class="chip" data-example="ph" data-value="https://chase.com.secure-login.xyz/verify">chase.com.secure-login.xyz</button>
+              <button type="button" class="chip" data-example="ph" data-value="https://www.mercadolibre.com.mx-ofertas.shop/">mercadolibre.com.mx-ofertas.shop</button>
               <button type="button" class="chip" data-example="ph" data-value="https://www.bancatlan.hn">www.bancatlan.hn</button>
             </div>
+            <p class="fine-print" id="ph-coverage"></p>
 
             <div id="ph-result" hidden>
               <div class="verdict" id="ph-verdict">
@@ -643,6 +718,41 @@
             <aside class="callout b-only"><span class="emoji" aria-hidden="true">💡</span><div><strong data-i18n="common.simple"></strong><p data-i18n="qz.b"></p></div></aside>
           </section>
 
+          <!-- ======================= ACCOUNTS ======================= -->
+          <section class="page" id="page-accounts" data-page-id="accounts" aria-labelledby="h-accounts" hidden>
+            <div class="page-icon" aria-hidden="true">🔐</div>
+            <h2 class="page-title" id="h-accounts" data-i18n="ac.title"></h2>
+            <p class="lead" data-i18n="ac.lead"></p>
+
+            <div class="ck-summary" id="ac-summary">
+              <div class="ck-score"><span class="stat-label" data-i18n="ac.score"></span><strong id="ac-score">—</strong></div>
+              <div class="ck-summary-text">
+                <p id="ac-level"></p>
+                <div class="progress"><i id="ac-bar"></i></div>
+                <small id="ac-progress"></small>
+              </div>
+            </div>
+            <div class="next-step" id="ac-next-box">
+              <span class="stat-label" data-i18n="ac.next"></span>
+              <strong id="ac-next"></strong>
+            </div>
+
+            <div class="app-list" id="ac-list"></div>
+
+            <aside class="callout"><span class="emoji" aria-hidden="true">📲</span><div><p data-i18n="ac.tip"></p></div></aside>
+            <p class="fine-print" data-i18n="ac.menuNote"></p>
+
+            <div class="ck-footer">
+              <label class="check"><input type="checkbox" id="ac-remember"> <span data-i18n="ac.remember"></span></label>
+              <button type="button" class="btn-ghost" id="ac-reset" data-i18n="ac.reset"></button>
+            </div>
+            <details class="toggle x-only" data-expert>
+              <summary data-i18n="common.expert"></summary>
+              <p data-i18n="ac.x"></p>
+            </details>
+            <aside class="callout b-only"><span class="emoji" aria-hidden="true">💡</span><div><strong data-i18n="common.simple"></strong><p data-i18n="ac.b"></p></div></aside>
+          </section>
+
           <!-- ======================= CHECKUP ======================= -->
           <section class="page" id="page-checkup" data-page-id="checkup" aria-labelledby="h-checkup" hidden>
             <div class="page-icon" aria-hidden="true">✅</div>
@@ -718,6 +828,8 @@
       </div>
       <nav class="footer-col" aria-labelledby="ft-tools">
         <p class="footer-head" id="ft-tools" data-i18n="ft.tools"></p>
+        <a href="#urgent" data-goto="urgent" data-i18n="page.urgent"></a>
+        <a href="#accounts" data-goto="accounts" data-i18n="page.accounts"></a>
         <a href="#analyzer" data-goto="analyzer" data-i18n="page.analyzer"></a>
         <a href="#phishing" data-goto="phishing" data-i18n="page.phishing"></a>
         <a href="#scam" data-goto="scam" data-i18n="page.scam"></a>
@@ -754,6 +866,9 @@
   <script src="js/file-hash.js"></script>
   <script src="js/checkup.js"></script>
   <script src="js/glossary.js"></script>
+  <script src="js/triage.js"></script>
+  <script src="js/emergency.js"></script>
+  <script src="js/accounts.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

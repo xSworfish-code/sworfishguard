@@ -154,10 +154,20 @@
 
   function tokensOf(s) { return s.split(/[-_.0-9]+/).filter(Boolean); }
 
-  /** Long keywords match anywhere; short ones (<6) only as a whole word. */
-  function hasKeyword(text, tokens, kw) {
-    return kw.length >= 6 ? text.indexOf(kw) !== -1 : tokens.indexOf(kw) !== -1;
+  /**
+   * Long keywords match anywhere; short ones (<6) only as a whole word.
+   * Brands named with an everyday word (Orange, Target, Zoom...) are marked
+   * wordOnly, so "orangecounty.gov" is not taken for the phone company.
+   */
+  function hasKeyword(text, tokens, kw, wordOnly) {
+    return kw.length >= 6 && !wordOnly ? text.indexOf(kw) !== -1 : tokens.indexOf(kw) !== -1;
   }
+
+  // Words that only a bank, wallet or payment page would put in its domain.
+  // Real banks never use cheap endings like .top or .xyz, so this catches
+  // fakes of banks that are not on our list.
+  var FINANCE_WORDS = ['banco', 'bank', 'banca', 'banking', 'bancaria', 'credito', 'credit', 'tarjeta',
+    'wallet', 'billetera', 'remesa', 'remesas', 'prestamo', 'loan', 'cripto', 'crypto'];
 
   /** How many typos we tolerate before calling a domain a copy of a brand. */
   function closeTo(candidate, official) {
@@ -271,12 +281,21 @@
     var officialFor = null;
 
     if (!ipHost) {
+      DATA.BRANDS.some(function (b) {
+        if (b.domains.indexOf(parts.registered) !== -1) { officialFor = b.name; return true; }
+        return false;
+      });
+    }
+    // A brand's own official site is never "a copy" of another brand
+    // (except on free hosting, where anyone can publish a page).
+    if (!ipHost && !(officialFor && !userContent)) {
       DATA.BRANDS.forEach(function (b) {
-        if (b.domains.indexOf(parts.registered) !== -1) { officialFor = b.name; return; }
+        if (b.domains.indexOf(parts.registered) !== -1) return;
         if (homographBrand === b.name) return;
 
         var offLabels = b.domains.map(function (d) { return splitHost(d).label; });
-        var candidates = offLabels.concat(b.keywords.filter(function (k) { return k.length >= 6; }));
+        var candidates = offLabels.concat(b.keywords.filter(function (k) { return k.length >= 6 && !b.wordOnly; }))
+          .filter(function (c) { return c.length >= 3; });
         var looks = deLookalike(labelPlain);
         var nearOfficial = candidates.some(function (c) {
           return closeTo(labelPlain, c) || (looks !== labelPlain && (looks === c || (c.length >= 5 && looks.indexOf(c) !== -1)));
@@ -287,16 +306,28 @@
           add('lookalike', 'critical', b.name);                                   // paypa1.com, steamcommunlty.com
         } else if (fullDomainInSub) {
           add('domainInSubdomain', 'critical', b.domains.filter(function (d) { return ('.' + subText + '.').indexOf('.' + d + '.') !== -1; })[0]); // steamcommunity.com.trade-offer.ru
-        } else if (b.keywords.some(function (k) { return hasKeyword(subText, subTokens, k); })) {
+        } else if (b.keywords.some(function (k) { return hasKeyword(subText, subTokens, k, b.wordOnly); })) {
           add('brandInSubdomain', 'high', b.name);                                // paypal.com.evil.xyz
-        } else if (b.keywords.some(function (k) { return hasKeyword(labelPlain, labelTokens, k); })) {
+        } else if (b.keywords.some(function (k) { return hasKeyword(b.wordOnly ? parts.label : labelPlain, labelTokens, k, b.wordOnly); })) {
           add('brandInDomain', 'high', b.name);                                   // paypal-seguridad.com
-        } else if (b.keywords.some(function (k) { return k.length >= 5 && url.pathname.toLowerCase().indexOf(k) !== -1; })) {
+        } else if (!b.wordOnly && b.keywords.some(function (k) { return k.length >= 5 && url.pathname.toLowerCase().indexOf(k) !== -1; })) {
           add('brandInPath', 'medium', b.name);                                   // evil.com/paypal/login
         }
       });
     }
     if (officialFor) add('officialDomain', 'info', officialFor);
+
+    // --- Bank-looking domain on a cheap ending, for banks we don't know ----
+    if (!ipHost && !officialFor) {
+      var hostWords = tokensOf(parts.sub.concat([parts.label]).join('.'));
+      var hostFlat = (parts.sub.join('') + parts.label).replace(/-/g, '');
+      var money = FINANCE_WORDS.filter(function (w) {
+        return hostWords.indexOf(w) !== -1 || (w.length >= 5 && hostFlat.indexOf(w) !== -1);
+      });
+      var cheap = DATA.RISKY_TLDS.indexOf(parts.tld) !== -1 || DATA.CAUTION_TLDS.indexOf(parts.tld) !== -1;
+      var alreadyBrand = findings.some(function (f) { return /^(lookalike|domainInSubdomain|brandIn|homograph)/.test(f.id); });
+      if (money.length && cheap && !alreadyBrand) add('financeOnCheapTld', 'high', money[0]);
+    }
 
     // --- Urgency / credential keywords (skipped on official brand domains) ----
     var lowerAll = (host + url.pathname).toLowerCase();
@@ -316,6 +347,9 @@
     // A risky ending (.xyz, .top...) plus any other sign is enough to call it suspicious.
     var riskyPlus = findings.some(function (f) { return f.id === 'riskyTld'; }) && findings.filter(function (f) { return f.severity !== 'info'; }).length >= 2;
     info.level = (score >= 40 || hasCritical) ? 'high' : (score >= 20 || hidesDestination || riskyPlus) ? 'medium' : 'low';
+    // known: the domain is on our list of official sites. When it isn't and we
+    // found nothing, the honest answer is "I don't know this site", not "safe".
+    info.known = findings.some(function (f) { return f.id === 'officialDomain'; });
     info.official = findings.some(function (f) { return f.id === 'officialDomain'; }) &&
       !findings.some(function (f) { return f.id === 'freeHosting'; }) && score < 20;
     var order = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };

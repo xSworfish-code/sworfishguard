@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.2.0 (December 2026)
+
+New tools
+- Check-anything box on the home page: paste a link, a message, an email's headers or a password and it detects what it is and opens the right tool. If it guessed wrong, one click checks it as something else. Phone numbers get an explanation instead of a fake verdict. A pasted password is moved to the password field and the box is cleared.
+- "I fell for it / I got hacked" emergency guide: 7 situations (password or code given, card details or money sent, WhatsApp stolen, Facebook/Instagram hacked, email hacked, strange app installed, threats) with ordered checklists, official help links, and where to get help in Honduras (911, DPI, the bank, CNBS) with sources checked in December 2026. Nothing is saved.
+- "Protect my accounts" checklist: 2-step verification, account recovery and open sessions for Gmail, WhatsApp, Facebook, Instagram, TikTok and Roblox, with menu paths from the official help pages, a score and the recommended next step. Progress can be remembered on the device if you choose.
+
+Link checker works worldwide
+- Knows 232 brands (was 36): banks of Honduras, Guatemala, El Salvador, Costa Rica, Panama, the Dominican Republic, Mexico, Colombia, Peru, Chile, Argentina, Ecuador, Brazil, the US, Spain and the UK, plus global tech, social, shopping, streaming, gaming, payment, crypto, shipping and government sites. Bank domains come from each country's Semrush banking ranking (and the CMF list for Chile).
+- New verdict "I don't know this site" for links with no warnings that aren't on the list, instead of showing them as fine. The link page says how many sites it knows and what it can't detect.
+- New rule for banks that aren't on the list: words like "banco", "bank" or "wallet" on a cheap ending (.top, .xyz, .shop...) are marked dangerous.
+- Brands named with an everyday word (Orange, Target, Zoom, Wise...) only match as a whole word, and a brand's official site is never reported as a copy of another brand.
+- Tests check every official domain on the list, 26 normal sites that must get no alarm and 21 fakes from different countries.
+
+Project
+- README rewritten: what it is and who it's for, demo GIF, screenshots, how to use it, sources for the Honduras information, how to get help.
+- CONTRIBUTING.md and issue forms for scams it didn't catch and bugs.
+- Social preview image in `docs/`.
+- 122 tests (was 106), including a check that every outside link in the help tools is HTTPS and goes to an official site.
+
 ## 1.1.0 (November 2026)
 
 New tools

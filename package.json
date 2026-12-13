@@ -1,7 +1,7 @@
 {
   "name": "sworfishguard",
-  "version": "1.1.0",
-  "description": "Client-side cybersecurity toolkit: password analyzer, breach checker (k-anonymity), passphrase generator, phishing link, scam message, QR code and email header checkers, photo metadata cleaner, file fingerprints, quiz and security checkup.",
+  "version": "1.2.0",
+  "description": "Client-side cybersecurity toolkit: password analyzer, breach checker (k-anonymity), passphrase generator, phishing link, scam message, QR code and email header checkers, photo metadata cleaner, file fingerprints, quiz, security checkup, a check-anything box, an emergency guide for scam victims and an account protection checklist.",
   "private": true,
   "scripts": {
     "test": "node --test \"tests/**/*.test.js\"",
